@@ -3,7 +3,9 @@
 
 import Foundation
 import Observation
-import SkipFuse
+#if !SKIP_BRIDGE
+import OSLog
+#endif
 
 /// The Observable ViewModel used by the application.
 @Observable public class ViewModel {
@@ -70,12 +72,20 @@ extension ViewModel {
             let data = try Data(contentsOf: savePath)
             defer {
                 let end = Date.now
+                #if !SKIP_BRIDGE
                 logger.info("loaded \(data.count) bytes from \(Self.savePath.path) in \(end.timeIntervalSince(start)) seconds")
+                #else
+                print("loaded \(data.count) bytes from \(Self.savePath.path) in \(end.timeIntervalSince(start)) seconds")
+                #endif
             }
             return try JSONDecoder().decode([Item].self, from: data)
         } catch {
             // perhaps the first launch, or the data could not be read
+            #if !SKIP_BRIDGE
             logger.warning("failed to load data from \(Self.savePath), using defaultItems: \(error)")
+            #else
+            print("failed to load data from \(Self.savePath), using defaultItems: \(error)")
+            #endif
             let defaultItems = (1...365).map { Date(timeIntervalSinceNow: Double($0 * 60 * 60 * 24 * -1)) }
             return defaultItems.map({ Item(date: $0) })
         }
@@ -88,9 +98,17 @@ extension ViewModel {
             try FileManager.default.createDirectory(at: URL.applicationSupportDirectory, withIntermediateDirectories: true)
             try data.write(to: Self.savePath)
             let end = Date.now
+            #if !SKIP_BRIDGE
             logger.info("saved \(data.count) bytes to \(Self.savePath.path) in \(end.timeIntervalSince(start)) seconds")
+            #else
+            print("saved \(data.count) bytes to \(Self.savePath.path) in \(end.timeIntervalSince(start)) seconds")
+            #endif
         } catch {
+            #if !SKIP_BRIDGE
             logger.error("error saving data: \(error)")
+            #else
+            print("error saving data: \(error)")
+            #endif
         }
     }
 }
