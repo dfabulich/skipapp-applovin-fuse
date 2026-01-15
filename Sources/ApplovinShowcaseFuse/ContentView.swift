@@ -21,11 +21,7 @@ struct ContentView: View {
                     
                     //SkipAppLovin.current.settings.isVerboseLoggingEnabled = true
                     let result = await SkipAppLovin.current.initialize(sdkKey: YOUR_SDK_KEY)
-                    #if !SKIP_BRIDGE
                     logger.info("initialized: \(result)")
-                    #else
-                    print("initialized: \(result)")
-                    #endif
                     appLovinInitialized = true
                 }
         } else {
