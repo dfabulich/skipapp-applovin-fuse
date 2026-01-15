@@ -3,6 +3,9 @@
 
 import SwiftUI
 import SkipAppLovin
+#if canImport(AppLovinSDK)
+import AppLovinSDK
+#endif
 
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) var horizontalSizeClass

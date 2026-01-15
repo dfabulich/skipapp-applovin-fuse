@@ -3,6 +3,9 @@
 
 import SwiftUI
 import SkipAppLovin
+#if canImport(AppLovinSDK)
+import AppLovinSDK
+#endif
 
 struct RewardedView: View {
     @State var viewModel = RewardedViewModel()
