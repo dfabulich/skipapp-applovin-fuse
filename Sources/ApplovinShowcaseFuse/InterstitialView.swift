@@ -20,6 +20,7 @@ struct InterstitialView: View {
     }
 }
 
+// SKIP @bridgeMembers
 @Observable
 class InterstitialViewModel: NSObject, MAAdDelegate, MAAdRevenueDelegate, MAAdRequestDelegate, MAAdReviewDelegate, MAAdExpirationDelegate {
     var log = DelegateLog()

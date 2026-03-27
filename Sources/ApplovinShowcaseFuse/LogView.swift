@@ -19,6 +19,7 @@ struct LogView: View {
     }
 }
 
+// SKIP @bridgeMembers
 @Observable class DelegateLog: NSObject, MAAdViewAdDelegate, MAAdRevenueDelegate, MAAdRequestDelegate, MAAdReviewDelegate, MAAdExpirationDelegate {
     var messages: [String] = []
     

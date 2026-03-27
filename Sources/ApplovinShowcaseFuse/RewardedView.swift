@@ -20,6 +20,7 @@ struct RewardedView: View {
     }
 }
 
+// SKIP @bridgeMembers
 @Observable
 class RewardedViewModel: NSObject, MARewardedAdDelegate, MAAdRevenueDelegate, MAAdRequestDelegate, MAAdReviewDelegate, MAAdExpirationDelegate {
     var log = DelegateLog()

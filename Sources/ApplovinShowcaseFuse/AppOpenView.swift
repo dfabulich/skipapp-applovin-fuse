@@ -20,6 +20,7 @@ struct AppOpenView: View {
     }
 }
 
+// SKIP @bridgeMembers
 @Observable
 class AppOpenViewModel: NSObject, MAAdDelegate, MAAdRevenueDelegate, MAAdRequestDelegate, MAAdReviewDelegate, MAAdExpirationDelegate {
     var log = DelegateLog()
